@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RadioButtons.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="10">
+            
+            <!--OFFLINE-->
+            <Label Text="Conversor de Moedas Offline"
+                   HorizontalOptions="Center" FontSize="Large"
+                   VerticalOptions="Start"/>
+            <Label Text="Digite o valor em R$:"/>
+            <Entry x:Name="txValor" Text="1"/>
+            <Label Text="Escolha a moeda para conversão:"/>
+            <RadioButton Content="Dolar" GroupName="Moedas"
+                         CheckedChanged="RadioButton_CheckedChanged"/>
+            <RadioButton Content="Euro" GroupName="Moedas"
+                         CheckedChanged="RadioButton_CheckedChanged"/>
+            <RadioButton Content="Pesos" GroupName="Moedas"
+                         CheckedChanged="RadioButton_CheckedChanged"/>
+            <Label x:Name="lbValorConvertido" FontAttributes="Bold"
+                   TextColor="Red" FontSize="Medium"/>
+
+            <!--ONLINE-->
+            <Label Text="Conversor de Moedas Online" HorizontalOptions="Center"
+                   VerticalOptions="Start" FontSize="Large"/>
+            
+            <Picker x:Name="pickFrom" Title="Escolha a moeda de Origem"
+                    SelectedIndexChanged="OnPicker_SelectedIndexChanged">
+            </Picker>
+
+            <Picker x:Name="pickTo" Title="Escolha a moeda de Destino"
+                    SelectedIndexChanged="OnPicker_SelectedIndexChanged">
+            </Picker>
+
+            <Button x:Name="btConverterPicker" Text="Converter pelo Picker..."
+                    Clicked="btConverterPicker_Clicked"/>
+            <Label x:Name="lbStatus" FontSize="Small" TextColor="Gray"/>
+            <Label x:Name="lbValorConvertidoPicker" FontAttributes="Bold"
+                    TextColor="Red" FontSize="Medium"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
